@@ -1,0 +1,22 @@
+{
+  "name": "figma-creative-variations",
+  "version": "1.0.0",
+  "description": "Figma plugin to generate creative variations by dynamically changing headlines, subheadlines, CTAs and other text layers",
+  "scripts": {
+    "build": "webpack --mode=production",
+    "watch": "webpack --mode=development --watch",
+    "lint": "eslint src/**/*.ts"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.98.0",
+    "@types/node": "^20.11.0",
+    "css-loader": "^6.9.0",
+    "html-webpack-plugin": "^5.6.0",
+    "inline-chunk-html-plugin": "^1.1.1",
+    "style-loader": "^3.3.4",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

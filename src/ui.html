@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f5;
+      --bg-tertiary: #e8e8e8;
+      --bg-hover: #f0f0f0;
+      --text-primary: #333333;
+      --text-secondary: #666666;
+      --text-muted: #999999;
+      --border-color: #e0e0e0;
+      --accent: #0d99ff;
+      --accent-hover: #0b85e0;
+      --accent-light: #e8f4fd;
+      --success: #14ae5c;
+      --success-light: #e6f9ee;
+      --warning: #f2994a;
+      --warning-light: #fef3e8;
+      --error: #f24822;
+      --error-light: #fde8e4;
+      --tag-headline: #7b61ff;
+      --tag-subheadline: #0d99ff;
+      --tag-cta: #14ae5c;
+      --tag-body: #f2994a;
+      --tag-caption: #999999;
+      --tag-other: #b3b3b3;
+      --radius: 8px;
+      --radius-sm: 4px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* Figma dark theme support */
+    .figma-dark {
+      --bg-primary: #2c2c2c;
+      --bg-secondary: #383838;
+      --bg-tertiary: #444444;
+      --bg-hover: #404040;
+      --text-primary: #e0e0e0;
+      --text-secondary: #b0b0b0;
+      --text-muted: #808080;
+      --border-color: #4a4a4a;
+      --accent-light: #1a3a54;
+      --success-light: #1a3a2a;
+      --warning-light: #3a2a1a;
+      --error-light: #3a1a1a;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* Layout */
+    .plugin-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0;
+    }
+
+    .footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title .count {
+      font-weight: 400;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state .icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .empty-state p {
+      font-size: 11px;
+      line-height: 1.5;
+      max-width: 280px;
+      margin: 0 auto 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-tertiary);
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-icon {
+      padding: 4px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #12994f;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .tag-headline { background: rgba(123, 97, 255, 0.12); color: var(--tag-headline); }
+    .tag-subheadline { background: rgba(13, 153, 255, 0.12); color: var(--tag-subheadline); }
+    .tag-cta { background: rgba(20, 174, 92, 0.12); color: var(--tag-cta); }
+    .tag-body { background: rgba(242, 153, 74, 0.12); color: var(--tag-body); }
+    .tag-caption { background: rgba(153, 153, 153, 0.12); color: var(--tag-caption); }
+    .tag-other { background: rgba(179, 179, 179, 0.12); color: var(--tag-other); }
+
+    /* Layer cards */
+    .layer-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s;
+    }
+
+    .layer-card:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .layer-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .layer-checkbox {
+      flex-shrink: 0;
+    }
+
+    .layer-checkbox input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    .layer-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-primary);
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .layer-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .layer-current-text {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      margin-top: 4px;
+      word-break: break-word;
+      max-height: 40px;
+      overflow: hidden;
+    }
+
+    .layer-type-select {
+      padding: 2px 6px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .confidence-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .confidence-high { background: var(--success); }
+    .confidence-medium { background: var(--warning); }
+    .confidence-low { background: var(--error); }
+
+    /* Variation rows */
+    .variations-section {
+      padding: 16px;
+    }
+
+    .variation-row {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .variation-header {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--bg-tertiary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .variation-header:hover {
+      background: var(--bg-hover);
+    }
+
+    .variation-chevron {
+      font-size: 10px;
+      margin-right: 8px;
+      transition: transform 0.15s;
+      color: var(--text-muted);
+    }
+
+    .variation-chevron.open {
+      transform: rotate(90deg);
+    }
+
+    .variation-name-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .variation-name-input:focus {
+      text-decoration: underline;
+    }
+
+    .variation-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .variation-body {
+      padding: 10px 12px;
+      display: none;
+    }
+
+    .variation-body.open {
+      display: block;
+    }
+
+    .variation-field {
+      margin-bottom: 8px;
+    }
+
+    .variation-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .variation-field label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .variation-field textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      resize: vertical;
+      min-height: 28px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .variation-field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .variation-field textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* CSV area */
+    .csv-area {
+      padding: 16px;
+    }
+
+    .csv-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      font-size: 11px;
+      font-family: 'Menlo', 'Monaco', monospace;
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+      resize: vertical;
+      outline: none;
+    }
+
+    .csv-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .csv-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Notification */
+    .notification {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 500;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      animation: slideDown 0.2s ease;
+    }
+
+    .notification-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .notification-error {
+      background: var(--error);
+      color: white;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* Frame info bar */
+    .frame-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--accent-light);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 11px;
+    }
+
+    .frame-info strong {
+      color: var(--accent);
+    }
+
+    /* Toggle group */
+    .toggle-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .toggle-chip {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .toggle-chip:hover {
+      border-color: var(--accent);
+    }
+
+    .toggle-chip.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--border-color);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-color);
+    }
+
+    /* Select all row */
+    .select-all-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .select-all-row input[type="checkbox"] {
+      accent-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="plugin-container" id="app">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Creative Variations</h1>
+      <p>Auto-detect text layers and generate creative variations</p>
+    </div>
+
+    <!-- Frame info bar (shown after scan) -->
+    <div class="frame-info hidden" id="frame-info">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>Source: <strong id="frame-name"></strong></span>
+      <button class="btn btn-sm btn-secondary" id="btn-rescan" style="margin-left:auto">Rescan</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabs-container">
+      <button class="tab active" data-tab="layers">Text Layers</button>
+      <button class="tab" data-tab="variations">Variations</button>
+      <button class="tab" data-tab="csv">CSV Import</button>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Tab: Layers -->
+      <div class="tab-content" id="tab-layers">
+        <div class="empty-state" id="empty-state">
+          <div class="icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="6" width="32" height="36" rx="4" stroke="currentColor" stroke-width="2" fill="none"/>
+              <line x1="14" y1="16" x2="34" y2="16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="14" y1="23" x2="30" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="14" y1="29" x2="26" y2="29" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+              <rect x="14" y="34" width="12" height="4" rx="2" stroke="currentColor" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <h3>No frame selected</h3>
+          <p>Select a frame in Figma and click "Scan" to automatically detect and classify all text layers.</p>
+          <button class="btn btn-primary" id="btn-scan">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <line x1="9.5" y1="9.5" x2="12.5" y2="12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Scan Selected Frame
+          </button>
+        </div>
+
+        <div class="section hidden" id="layers-section">
+          <div class="section-title">
+            <span>Detected Text Layers <span class="count" id="layer-count"></span></span>
+            <div class="toolbar">
+              <button class="btn btn-sm btn-secondary" id="btn-select-all-toggle">Select All</button>
+            </div>
+          </div>
+
+          <div class="toggle-group" id="type-filters">
+            <span class="toggle-chip active" data-filter="all">All</span>
+            <span class="toggle-chip" data-filter="headline">Headline</span>
+            <span class="toggle-chip" data-filter="subheadline">Subheadline</span>
+            <span class="toggle-chip" data-filter="cta">CTA</span>
+            <span class="toggle-chip" data-filter="body">Body</span>
+            <span class="toggle-chip" data-filter="caption">Caption</span>
+          </div>
+
+          <div id="layers-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Variations -->
+      <div class="tab-content hidden" id="tab-variations">
+        <div class="section">
+          <div class="section-title">
+            <span>Text Variations <span class="count" id="variation-count">(0)</span></span>
+            <button class="btn btn-sm btn-primary" id="btn-add-variation">+ Add Variation</button>
+          </div>
+          <div id="variations-list"></div>
+          <div class="empty-state hidden" id="variations-empty" style="padding: 24px 16px;">
+            <p>No variations yet. Click "Add Variation" to create one, or use CSV Import for bulk input.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: CSV -->
+      <div class="tab-content hidden" id="tab-csv">
+        <div class="csv-area">
+          <div class="section-title">
+            <span>CSV Import / Export</span>
+          </div>
+          <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.5;">
+            Import variations from CSV. First column is the variation name. Remaining columns should match detected layer names. Click "Export Template" to get a pre-filled template.
+          </p>
+          <textarea class="csv-textarea" id="csv-input" placeholder="Variation Name,Headline,Subheadline,CTA&#10;Summer Sale,Big Summer Deals!,Save up to 50%,Shop Now&#10;Holiday Special,Holiday Collection,Limited time offer,Get Yours"></textarea>
+          <div class="csv-actions">
+            <button class="btn btn-sm btn-primary" id="btn-csv-import">Import CSV</button>
+            <button class="btn btn-sm btn-secondary" id="btn-csv-export">Export Template</button>
+            <input type="file" id="csv-file-input" accept=".csv,.txt" style="display:none">
+            <button class="btn btn-sm btn-secondary" id="btn-csv-file">Upload File</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <button class="btn btn-secondary btn-full" id="btn-preview" disabled>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <circle cx="6" cy="6" r="2" fill="currentColor"/>
+        </svg>
+        Preview
+      </button>
+      <button class="btn btn-success btn-full" id="btn-generate" disabled>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <rect x="1" y="1" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          <rect x="7" y="1" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          <rect x="1" y="7" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          <rect x="7" y="7" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/>
+        </svg>
+        Generate All
+      </button>
+    </div>
+
+  </div>
+</body>
+</html>
