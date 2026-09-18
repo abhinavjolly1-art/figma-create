@@ -541,6 +541,12 @@
       "skillPath": ".agents/skills/video-understand/SKILL.md",
       "computedHash": "098f2e869473b0e03c75fbf85009b0f46e75a2870ab52885faaae16578a211b8"
     },
+    "video-use": {
+      "source": "browser-use/video-use",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "28475024cf8e567c4f57be8132654bf79b34e72cec51cb8d3b688ae9cf8536a0"
+    },
     "visual-style": {
       "source": "calesthio/OpenMontage",
       "sourceType": "github",
